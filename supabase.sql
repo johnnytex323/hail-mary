@@ -12,6 +12,7 @@ create table if not exists public.drives (
 
 -- Players can add their own drive, but nobody can read or change rows directly.
 alter table public.drives enable row level security;
+grant insert on public.drives to anon;
 drop policy if exists "add a drive" on public.drives;
 create policy "add a drive" on public.drives for insert to anon with check (true);
 

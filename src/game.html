@@ -491,9 +491,9 @@ async function cmpLoad(){if(!cmpOn()||CMPC[st.seed]||cmpBusy)return;const d=st.s
     if(h&&h.live&&!sent[d]){const r=await cmpFetch('/rest/v1/drives',{day:d,player:cmpId(),yards:h.y,picks:st.picks.map(p=>p.school)});if(r.ok||r.status===409){sent[d]=1;store.set('hm-sent',sent)}}
     const r=await cmpFetch('/rest/v1/rpc/day_stats',{d});if(r.ok){CMPC[d]=await r.json();if(st.seed===d&&st.screen==='done')renderBody()}}
   catch(e){}finally{cmpBusy=0}}
-function cmpBox(){const c=CMPC[st.seed];if(!cmpOn()||!c||!c.n)return'';const y=yards(),Y=c.yards||{};
-  let below=0;for(const k in Y)if(+k<y)below+=Y[k];const live=(hist()[st.seed]||{}).live,others=c.n-(live?1:0);
-  const msg=others<1?'You’re the first one on the field today.':`You beat <b>${Math.round(below/others*100)}%</b> of ${st.seed===today()?'today’s':'this drive’s'} ${others} other player${others>1?'s':''}.`;
+function cmpBox(){const c=CMPC[st.seed];if(!cmpOn()||!c)return'';const y=yards(),Y=c.yards||{};
+  let below=0;for(const k in Y)if(+k<y)below+=Y[k];const sent=store.get('hm-sent',{})[st.seed],others=c.n-(sent?1:0);
+  const msg=others<1?(st.seed===today()?'You’re the first one on the field today.':'No other players on this drive yet.'):`You beat <b>${Math.round(below/others*100)}%</b> of ${st.seed===today()?'today’s':'this drive’s'} ${others} other player${others>1?'s':''}.`;
   const bins=Array(11).fill(0);for(const k in Y)bins[Math.min(10,Math.floor(+k/10))]+=Y[k];const mx=Math.max(...bins,1),mine=Math.min(10,Math.floor(y/10));
   return `<div class="cmp" id="cmp"><span>${msg}</span><span class="bars" aria-hidden="true">${bins.map((v,i)=>`<i class="${i===mine?'me':''}" style="height:${v/mx*100}%"></i>`).join('')}</span></div>`}
 function cmpPct(j,school){const c=CMPC[st.seed];if(!cmpOn()||!c||!c.n)return'';const hit=(c.picks||[]).find(r=>r[0]===j+1&&r[1]===school);const n=hit?hit[2]:0;
