@@ -111,6 +111,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .pn{font:12px Graduate,serif;color:var(--pylon)}
 .prompt{font:700 clamp(22px,2.2vw,27px)/1.15 'Zilla Slab',Georgia,serif;margin:2px 0 4px;text-wrap:balance}
 .scope{font:italic 500 16px/1.35 'Zilla Slab',Georgia,serif;color:var(--dim);margin:0}
+.cnote{margin-top:8px;padding:7px 10px 8px;background:#fff6c7;border-left:4px solid #f2c230;font:italic 500 15px/1.35 'Zilla Slab',Georgia,serif;color:var(--ink);transform:rotate(.4deg)}.cnote span{display:block;font:15px 'Permanent Marker',cursive;font-style:normal;color:#c8361a;margin-bottom:1px}
 .fact{border:2px solid var(--ink);padding:10px 12px;background:#fff;font-size:15px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-.6deg)}
 .fact.review{color:var(--dim)}
 .fact .mark{font-size:13px;margin-right:6px}
@@ -267,6 +268,7 @@ const deal=seed=>{const r=rng(seed),a=P.map((_,i)=>i);for(let i=a.length-1;i>0;i
 const tc=t=>t==null?'var(--miss)':`var(${TIERS[t][2]})`;
 const tn=t=>t==null?'Incomplete':TIERS[t][0];
 const ty=t=>t==null?0:TIERS[t][1];
+const cnote=t=>`<div class="cnote"><span>Coach’s note</span>${esc(t)}</div>`;
 const mark=(t,cls='')=>`<span class="mark ${cls}" style="color:${tc(t)}">${tn(t)}</span>`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -365,14 +367,14 @@ function renderHead(){const y=shownYards();$('yds').textContent=y;$('zone').text
 function renderBody(){const b=$('sbody');
   if(st.screen==='done'){$('qbox').innerHTML='';const y=yards();const s=stats();
     b.innerHTML=`<div class="total"><span><span class="pn">${st.mode==='daily'?'Drive #'+st.seed:'Practice drive'}</span><br><span class="v">${zoneOf(y)}</span></span><span><b>${y}</b> yds</span></div>
-    <ul class="res">${st.picks.map((q,j)=>{const p=P[st.prompts[j]],o=st.open===j;return `<li><div class="q">${j+1}. ${esc(p.t)}</div><div class="a">${mark(q.tier)}<b>${esc(q.school)}</b><span class="v" style="font-size:12px">+${ty(q.tier)}</span><button class="show" data-j="${j}" aria-expanded="${o}">${o?'Hide answers ▲':'Show answers ▶'}</button></div>${o?`<div class="groups">${[4,3,2,1,0].map(t=>{const ns=p.list.filter(n=>p.ans[n]===t);return ns.length?`<div><h4 style="color:${tc(t)}">${tn(t)} <span>+${ty(t)} yds</span></h4><div class="names">${ns.map(n=>`<button data-a="${esc(n)}" class="${n===q.school?'me':''}">${esc(n)}</button>`).join('')}</div></div>`:''}).join('')}</div>`:''}</li>`}).join('')}</ul>
+    <ul class="res">${st.picks.map((q,j)=>{const p=P[st.prompts[j]],o=st.open===j;return `<li><div class="q">${j+1}. ${esc(p.t)}</div><div class="a">${mark(q.tier)}<b>${esc(q.school)}</b><span class="v" style="font-size:12px">+${ty(q.tier)}</span><button class="show" data-j="${j}" aria-expanded="${o}">${o?'Hide answers ▲':'Show answers ▶'}</button></div>${q.tier==null&&p.m&&p.m[q.school]?cnote(p.m[q.school]):''}${o?`<div class="groups">${[4,3,2,1,0].map(t=>{const ns=p.list.filter(n=>p.ans[n]===t);return ns.length?`<div><h4 style="color:${tc(t)}">${tn(t)} <span>+${ty(t)} yds</span></h4><div class="names">${ns.map(n=>`<button data-a="${esc(n)}" class="${n===q.school?'me':''}">${esc(n)}</button>`).join('')}</div></div>`:''}).join('')}</div>`:''}</li>`}).join('')}</ul>
     ${st.mode==='daily'?`<div class="stats"><div><b>${s.played}</b>Drives</div><div><b>${s.best}</b>Best</div><div><b>${s.avg}</b>Average</div><div><b>${s.td}</b>TDs</div></div>`:''}
     <p class="note" id="copied"></p>`;
     b.querySelectorAll('.show').forEach(x=>x.onclick=()=>{const j=+x.dataset.j;st.open=st.open===j?-1:j;st.pop=-1;$('pop').hidden=true;renderBody();draw();if(st.open>=0)goTo(FULL,400)});
     b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{st.pop=cur2().list.indexOf(x.dataset.a);showPop()});return}
   const p=cur(),rv=st.dropped&&pending===st.i,pk=st.dropped&&!rv?st.picks[st.i]:null;
   $('qbox').innerHTML=`<div class="pn">Play ${st.i+1} of 5</div><h2 class="prompt">${esc(p.t)}</h2><p class="scope">${esc(p.s)}</p>`;
-  b.innerHTML=`${pk?`<div class="fact">${mark(pk.tier)}<b>${esc(pk.school)}</b> <span class="v" style="font-size:13px">+${ty(pk.tier)} yds</span><div style="margin-top:4px">${pk.tier==null?'Doesn’t fit this prompt. Open the answers at the tailgate.':esc(p.f[pk.school]||'')}</div></div>`:''}${rv?`<div class="fact review"><span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span> <b>${esc(st.picks[st.i].school)}</b><div style="margin-top:4px">Checking the answer sheet.</div></div>`:''}
+  b.innerHTML=`${pk?`<div class="fact">${mark(pk.tier)}<b>${esc(pk.school)}</b> <span class="v" style="font-size:13px">+${ty(pk.tier)} yds</span><div style="margin-top:4px">${pk.tier==null?(p.m&&p.m[pk.school]?'Doesn’t fit this prompt.':'Doesn’t fit this prompt. Open the answers at the tailgate.'):esc(p.f[pk.school]||'')}</div>${pk.tier==null&&p.m&&p.m[pk.school]?cnote(p.m[pk.school]):''}</div>`:''}${rv?`<div class="fact review"><span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span> <b>${esc(st.picks[st.i].school)}</b><div style="margin-top:4px">Checking the answer sheet.</div></div>`:''}
   <div class="field" id="field"><svg id="fsvg" aria-label="Drive chart"></svg></div>`;
   const fs=$('fsvg');const fro=new ResizeObserver(()=>drawField(fs));fro.observe(fs);drawField(fs)}
 function drawField(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const ez=Math.max(34,H*.11),top=ez,bot=H-8,fy=yd=>bot-(bot-top)*yd/100,INKc='#13261b';
