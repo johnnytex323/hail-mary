@@ -481,7 +481,7 @@ function record(){const h=hist();if(h[st.seed])return;h[st.seed]={y:yards(),live
 function renderAll(){renderHead();renderBody();renderFoot();highlight();draw();$('pop').hidden=st.pop<0||st.screen!=='done'}
 const SITE='https://johnnytex323.github.io/hail-mary/';
 // ---------- How you compare (anonymous; hidden until CMP is filled in) ----------
-const CMP={url:'',key:''};
+const CMP={url:'https://hsfytzxelxwdytxkkgqa.supabase.co',key:'sb_publishable_wc8CHUjFfLiZtr8QJzxiYA_fkAtDXo2'};
 const CMPC={};let cmpBusy=0;
 function cmpOn(){return CMP.url&&CMP.key&&st.mode==='daily'&&st.screen==='done'}
 function cmpId(){let id=store.get('hm-id',null);if(!id){id=crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map((x,i)=>(i==6?(x&15|64):i==8?(x&63|128):x).toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');store.set('hm-id',id)}return id}
