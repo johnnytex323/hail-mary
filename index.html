@@ -3,7 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hail Mary</title>
+<title>Hail Mary · College Sports Daily Trivia</title>
+<meta name="description" content="A daily college sports map game. Pin a school for each prompt; rarer answers gain more yards. Five Hail Marys is a touchdown.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hail Mary">
+<meta property="og:title" content="Hail Mary · College Sports Daily Trivia">
+<meta property="og:description" content="Five prompts a day. Pin a school on the map. The deeper the cut, the more yards you gain.">
+<meta property="og:url" content="https://johnnytex323.github.io/hail-mary/">
+<meta property="og:image" content="https://johnnytex323.github.io/hail-mary/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hail Mary: a playbook page with a pinned US map and the words College Sports Daily Trivia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hail Mary · College Sports Daily Trivia">
+<meta name="twitter:description" content="Five prompts a day. Pin a school on the map. The deeper the cut, the more yards you gain.">
+<meta name="twitter:image" content="https://johnnytex323.github.io/hail-mary/og.png">
+<meta name="theme-color" content="#13261b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Graduate&family=Permanent+Marker&family=Zilla+Slab:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +80,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .label::before{content:'';position:absolute;top:-12px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgb(242 226 160/.85)}
 .label small{display:block;font:12px Graduate,serif;color:#5b6b60}
 .label b{display:block;font:22px/1.1 Graduate,serif}
-.plays{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.plays{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}.play.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:0}.play.wide .ph{grid-column:1/-1}.play.wide svg{grid-row:2/4;border-bottom:0;border-right:2px dashed #9fb3a6}.play.wide .pn{align-self:end}.play.sm svg{aspect-ratio:18/7}.play.sm .pn{font-size:clamp(20px,2.4vw,26px)}
 .play{display:flex;flex-direction:column;padding:0;border:3px solid var(--ink);background:#fff;text-align:left;box-shadow:6px 6px 0 var(--ink);border-radius:3px;transition:transform .12s}
 .play:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
 .play:active:not(:disabled){transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
@@ -85,7 +102,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .cal small{font:10px Graduate,serif;color:var(--pylon)}.cal b{font:22px Graduate,serif}
 .arow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .arow button{min-height:40px;border:2px solid var(--ink);background:var(--paper);border-radius:4px;padding:4px 12px;font:14px Graduate,serif;box-shadow:0 2px 0 var(--ink)}
-@media(max-width:700px){.plays{grid-template-columns:minmax(0,1fr)}.label{transform:rotate(1deg)}}
+@media(max-width:700px){.plays{grid-template-columns:minmax(0,1fr)}.play.wide{display:flex}.play.wide svg{border-right:0;border-bottom:2px dashed #9fb3a6}.label{transform:rotate(1deg)}}
 .card{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px clamp(18px,4vw,40px);text-align:center;max-width:460px;width:100%}
 .card h1{font:clamp(40px,7vw,64px)/1 Graduate,serif;margin:0;color:var(--ink)}
 .card .stripe{height:8px;margin:12px auto;width:70%;background:linear-gradient(var(--pylon) 0 3px,transparent 3px 5px,var(--pylon) 5px)}
@@ -112,6 +129,15 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .prompt{font:700 clamp(22px,2.2vw,27px)/1.15 'Zilla Slab',Georgia,serif;margin:2px 0 4px;text-wrap:balance}
 .scope{font:italic 500 16px/1.35 'Zilla Slab',Georgia,serif;color:var(--dim);margin:0}
 .cnote{margin-top:8px;padding:7px 10px 8px;background:#fff6c7;border-left:4px solid #f2c230;font:italic 500 15px/1.35 'Zilla Slab',Georgia,serif;color:var(--ink);transform:rotate(.4deg)}.cnote span{display:block;font:15px 'Permanent Marker',cursive;font-style:normal;color:#c8361a;margin-bottom:1px}
+.ctabs{display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap}.ctabs button{min-height:40px;border:2px solid var(--ink);background:#fff;border-radius:4px;padding:4px 12px;font:14px Graduate,serif;box-shadow:0 2px 0 var(--ink)}.ctabs button.on{background:var(--ink);color:var(--paper)}
+.cset{border-top:1px solid var(--line);padding:4px 0}.cset summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;cursor:pointer;list-style:none}.cset summary::-webkit-details-marker{display:none}
+.cset .nm{font:16px Graduate,serif}.cset .ct{font:14px Graduate,serif;color:var(--dim)}.cset.done .ct{color:var(--pylon)}
+.cbar{grid-column:1/-1;height:8px;border:1.5px solid var(--ink);background:#fff;border-radius:2px;overflow:hidden}.cbar i{display:block;height:100%;background:var(--t1)}.cset.done .cbar i{background:var(--pylon)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 10px}.chips span{border:2px solid var(--ink);background:#fff;border-radius:3px;padding:3px 8px;font-size:14px}.chips span.no{border:2px dashed #a7b2aa;color:#8b968e;background:transparent}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;padding:8px 0}
+.pen{position:relative;height:74px;display:flex;align-items:center;padding:0 30px 0 12px;clip-path:polygon(0 0,100% 50%,0 100%);background:#d7dcd5;color:#8b968e;font:13px/1.1 Graduate,serif}.pen.got{background:var(--pylon);color:#fff}.pen.got.st{background:var(--t2)}
+.colnote{margin-top:6px;font:14px Graduate,serif;color:var(--t2)}.colnote.set{color:var(--pylon)}
+.stamp .colnote{margin:-2px 14px 8px;text-align:center;font-size:13px}
 .fact{border:2px solid var(--ink);padding:10px 12px;background:#fff;font-size:15px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-.6deg)}
 .fact.review{color:var(--dim)}
 .fact .mark{font-size:13px;margin-right:6px}
@@ -190,11 +216,17 @@ dialog .close{float:right;min-height:40px;background:var(--ink);color:var(--pape
             <span class="pn" id="playLab">Run the Daily Drive</span>
             <span class="ps" id="runSub">Five prompts. Pin a school. Rarer answers gain more yards.</span>
           </button>
-          <button class="play" id="archBtn">
+          <button class="play sm" id="archBtn">
             <span class="ph"><span>Play 2 · Film room</span><span id="archTag">Archive</span></span>
             <svg viewBox="0 0 360 202" role="img" aria-label="Stat sheet of recent drives" id="statSvg"></svg>
             <span class="pn">Statbook</span>
             <span class="ps" id="archSub">Replay past drives and check your numbers.</span>
+          </button>
+          <button class="play sm wide" id="colBtn">
+            <span class="ph"><span>Play 3 · Sticker book</span><span id="colTag">0 / 200</span></span>
+            <svg viewBox="0 0 360 140" role="img" aria-label="Collection progress: one circle per school" id="colSvg"></svg>
+            <span class="pn">Collection Book</span>
+            <span class="ps" id="colSub">Collect every school you pin for a correct answer.</span>
           </button>
         </div>
         <div class="pfoot"><span class="marker" id="streak"></span><button class="notes" id="howBtn"><b>?</b>Coach’s notes</button></div>
@@ -220,6 +252,14 @@ dialog .close{float:right;min-height:40px;background:var(--ink);color:var(--pape
   <div id="archList"></div>
 </dialog>
 
+<dialog id="col">
+  <button class="close" data-close>Close</button>
+  <h2>Collection Book</h2>
+  <p class="note" id="colSum"></p>
+  <div class="ctabs" role="tablist"><button data-tab="conf" class="on">Conferences</button><button data-tab="state">States</button><button data-tab="shelf">Trophy shelf</button></div>
+  <div id="colList"></div>
+</dialog>
+
 <dialog id="how">
   <button class="close" data-close>Close</button>
   <h2>How to play</h2>
@@ -233,6 +273,8 @@ dialog .close{float:right;min-height:40px;background:var(--ink);color:var(--pape
   <h3>Rarity gains yards</h3>
   <div class="tierkey" id="tierKey"></div>
   <p>Five Hail Marys is exactly 100 yards: a touchdown.</p>
+  <h3>Collection Book</h3>
+  <p>Every school you pin for a correct answer goes in your Collection Book. Collect every school in a conference or state to fly its pennant on your Trophy shelf.</p>
   <h3>An example</h3>
   <p><b>Pin a school whose teams are the Wildcats</b></p>
   <ol>
@@ -251,7 +293,7 @@ const GEO={"b":[18.5,13,957.1,606.2],"states":[{"n":"Alabama","d":"M648,492.4L64
 const S=`Alabama|33.21|-87.55;Arkansas|36.07|-94.17;Auburn|32.60|-85.49;Florida|29.65|-82.32;Georgia|33.95|-83.37;Kentucky|38.04|-84.50;LSU|30.41|-91.18;Ole Miss|34.36|-89.54;Mississippi State|33.45|-88.79;Missouri|38.94|-92.33;Oklahoma|35.21|-97.44;South Carolina|34.00|-81.03;Tennessee|35.95|-83.93;Texas|30.28|-97.73;Texas A&M|30.61|-96.34;Vanderbilt|36.14|-86.80;Illinois|40.11|-88.23;Indiana|39.17|-86.52;Iowa|41.66|-91.55;Maryland|38.99|-76.94;Michigan|42.27|-83.74;Michigan State|42.70|-84.48;Minnesota|44.97|-93.23;Nebraska|40.82|-96.70;Northwestern|42.06|-87.67;Ohio State|40.00|-83.02;Oregon|44.04|-123.07;Penn State|40.80|-77.86;Purdue|40.43|-86.91;Rutgers|40.50|-74.45;UCLA|34.07|-118.44;USC|34.02|-118.29;Washington|47.65|-122.30;Wisconsin|43.07|-89.41;Boston College|42.34|-71.17;California|37.87|-122.26;Clemson|34.68|-82.84;Duke|36.00|-78.94;Florida State|30.44|-84.30;Georgia Tech|33.77|-84.39;Louisville|38.21|-85.76;Miami|25.72|-80.28;NC State|35.79|-78.68;North Carolina|35.90|-79.05;Pittsburgh|40.44|-79.96;SMU|32.84|-96.78;Stanford|37.43|-122.17;Syracuse|43.04|-76.13;Virginia|38.03|-78.51;Virginia Tech|37.23|-80.42;Wake Forest|36.13|-80.28;Arizona|32.23|-110.95;Arizona State|33.42|-111.93;Baylor|31.55|-97.12;BYU|40.25|-111.65;Cincinnati|39.13|-84.52;Colorado|40.01|-105.27;Houston|29.72|-95.34;Iowa State|42.03|-93.65;Kansas|38.96|-95.25;Kansas State|39.19|-96.58;Oklahoma State|36.13|-97.07;TCU|32.71|-97.36;Texas Tech|33.58|-101.88;UCF|28.60|-81.20;Utah|40.76|-111.84;West Virginia|39.65|-79.95;Notre Dame|41.70|-86.24;Oregon State|44.56|-123.28;Washington State|46.73|-117.16;Boise State|43.60|-116.20;San Diego State|32.77|-117.07;UConn|41.81|-72.25;Colorado State|40.57|-105.08;Fresno State|36.81|-119.75;Utah State|41.74|-111.81;Texas State|29.89|-97.94;Air Force|38.99|-104.86;Hawaii|21.30|-157.82;Nevada|39.54|-119.82;New Mexico|35.08|-106.62;San Jose State|37.34|-121.88;UNLV|36.11|-115.14;Wyoming|41.31|-105.57;Northern Illinois|41.93|-88.77;UTEP|31.77|-106.51;Army|41.39|-73.96;Charlotte|35.31|-80.73;East Carolina|35.61|-77.37;Florida Atlantic|26.37|-80.10;Memphis|35.12|-89.94;Navy|38.98|-76.49;North Texas|33.21|-97.15;Rice|29.72|-95.40;South Florida|28.06|-82.41;Temple|39.98|-75.16;Tulane|29.94|-90.12;Tulsa|36.15|-95.94;UAB|33.50|-86.81;UTSA|29.58|-98.62;FIU|25.76|-80.37;Jacksonville State|33.82|-85.77;Kennesaw State|34.04|-84.58;Liberty|37.35|-79.18;Louisiana Tech|32.53|-92.65;Middle Tennessee|35.85|-86.37;New Mexico State|32.28|-106.75;Sam Houston|30.71|-95.55;Western Kentucky|36.99|-86.45;Delaware|39.68|-75.75;Missouri State|37.20|-93.28;Akron|41.08|-81.51;Ball State|40.21|-85.41;Bowling Green|41.38|-83.63;Buffalo|43.00|-78.79;Central Michigan|43.59|-84.77;Eastern Michigan|42.25|-83.62;Kent State|41.15|-81.34;Miami (OH)|39.51|-84.73;Ohio|39.32|-82.10;Toledo|41.66|-83.61;Western Michigan|42.28|-85.61;UMass|42.39|-72.53;Sacramento State|38.56|-121.42;App State|36.21|-81.68;Coastal Carolina|33.79|-79.01;Georgia Southern|32.42|-81.78;Georgia State|33.75|-84.39;James Madison|38.44|-78.87;Marshall|38.42|-82.42;Old Dominion|36.89|-76.31;Arkansas State|35.84|-90.67;Louisiana|30.21|-92.02;ULM|32.53|-92.07;South Alabama|30.70|-88.18;Southern Miss|31.33|-89.33;Troy|31.80|-85.96;Gonzaga|47.67|-117.40;Villanova|40.04|-75.34;Georgetown|38.91|-77.07;St. John's|40.72|-73.79;Marquette|43.04|-87.93;Creighton|41.27|-95.95;Butler|39.84|-86.17;Xavier|39.15|-84.47;Providence|41.84|-71.44;Seton Hall|40.74|-74.25;DePaul|41.92|-87.66;Saint Mary's|37.84|-122.11;Dayton|39.74|-84.18;VCU|37.55|-77.45;Saint Louis|38.64|-90.23;Davidson|35.50|-80.85;Wichita State|37.72|-97.29;Loyola Chicago|42.00|-87.66;Drake|41.60|-93.65;Belmont|36.13|-86.79;Murray State|36.62|-88.32;Saint Joseph's|39.99|-75.24;Princeton|40.34|-74.66;Yale|41.31|-72.93;Harvard|42.37|-71.12;Grand Canyon|33.51|-112.13;UC Santa Barbara|34.41|-119.85;UC Irvine|33.64|-117.84;Long Beach State|33.78|-118.11;Cal State Fullerton|33.88|-117.89;Oral Roberts|36.05|-95.95;Florida Gulf Coast|26.46|-81.77;George Mason|38.83|-77.31;Richmond|37.58|-77.54;Saint Peter's|40.73|-74.07;UMBC|39.26|-76.71;Vermont|44.48|-73.20;Northern Iowa|42.51|-92.46;Bradley|40.70|-89.62;Indiana State|39.47|-87.41;Santa Clara|37.35|-121.94;San Francisco|37.78|-122.45;Pepperdine|34.04|-118.71;Loyola Marymount|33.97|-118.42;Holy Cross|42.24|-71.81;La Salle|40.04|-75.16;UNC Wilmington|34.23|-77.87;College of Charleston|32.78|-79.94;Dallas Baptist|32.70|-96.95;Cal Poly|35.30|-120.66;Stetson|29.04|-81.30;Campbell|35.41|-78.74;Furman|34.93|-82.44;Penn|39.95|-75.19;Fairleigh Dickinson|40.89|-74.03;North Dakota State|46.90|-96.80;South Dakota State|44.32|-96.78;Montana|46.86|-113.98;Montana State|45.67|-111.05;Jackson State|32.30|-90.21;Grambling State|32.52|-92.71;Iona|40.92|-73.79;Oakland|42.67|-83.22`;
 const SCH=Object.keys(GEO.xy).map(n=>({n,x:GEO.xy[n][0],y:GEO.xy[n][1],st:GEO.xy[n][2]}));
 const by=Object.fromEntries(SCH.map(s=>[s.n,s]));
-const TIERS=[['Common',8,'--t0','🟩'],['Uncommon',12,'--t1','🟨'],['Rare',15,'--t2','🟦'],['Elusive',18,'--t3','🟪'],['Hail Mary',20,'--t4','🟧']];
+const TIERS=[['Common',8,'--t0','⬜'],['Uncommon',12,'--t1','🟩'],['Rare',15,'--t2','🟦'],['Elusive',18,'--t3','🟪'],['Hail Mary',20,'--t4','🟧']];
 // Hail Mary question bank. Order = daily schedule: Day 1 (Dec 4, 2026) is prompts 1–5, Day 2 is 6–10, and so on.
 // c: category (fb football, bb basketball, ot baseball & other sports, fun fun facts)
 // tiers: Common, Uncommon, Rare, Elusive, Hail Mary (comma lists; '' for none)
@@ -419,6 +461,33 @@ const P=[
  f:{Harvard:'1636, the oldest in the country.',Yale:'1701.',Princeton:'1746.',Penn:'1740.',Rutgers:'1766.',Georgetown:'1789.','North Carolina':'Chartered 1789.',Georgia:'Chartered 1785.',Pittsburgh:'1787.',Delaware:'Traces its roots to 1743.',Vermont:'1791.',Tennessee:'1794, as Blount College.','College of Charleston':'1770.',Louisville:'Traces its founding to 1798.'}}
 ];
 
+// Collection Book conference sets, 2026–27 membership.
+// FBS schools count in their football conference; everyone else in their basketball conference.
+// Notre Dame and UConn play independent football, so they count in their all-sports conference.
+// Only conferences with three or more schools on the map get a set. Edit freely: build.js checks every name.
+const CONF=[
+['SEC','Alabama,Arkansas,Auburn,Florida,Georgia,Kentucky,LSU,Ole Miss,Mississippi State,Missouri,Oklahoma,South Carolina,Tennessee,Texas,Texas A&M,Vanderbilt'],
+['Big Ten','Illinois,Indiana,Iowa,Maryland,Michigan,Michigan State,Minnesota,Nebraska,Northwestern,Ohio State,Oregon,Penn State,Purdue,Rutgers,UCLA,USC,Washington,Wisconsin'],
+['ACC','Boston College,California,Clemson,Duke,Florida State,Georgia Tech,Louisville,Miami,NC State,North Carolina,Notre Dame,Pittsburgh,SMU,Stanford,Syracuse,Virginia,Virginia Tech,Wake Forest'],
+['Big 12','Arizona,Arizona State,Baylor,BYU,Cincinnati,Colorado,Houston,Iowa State,Kansas,Kansas State,Oklahoma State,TCU,Texas Tech,UCF,Utah,West Virginia'],
+['Big East','UConn,Villanova,Georgetown,St. John\'s,Marquette,Creighton,Butler,Xavier,Providence,Seton Hall,DePaul'],
+['Pac-12','Boise State,Colorado State,Fresno State,Gonzaga,Oregon State,San Diego State,Texas State,Utah State,Washington State'],
+['Mountain West','Air Force,Hawaii,Nevada,New Mexico,San Jose State,UNLV,Wyoming,Northern Illinois,UTEP,Grand Canyon'],
+['American','Army,Charlotte,East Carolina,Florida Atlantic,Memphis,Navy,North Texas,Rice,South Florida,Temple,Tulane,Tulsa,UAB,UTSA,Wichita State'],
+['Conference USA','FIU,Jacksonville State,Kennesaw State,Liberty,Middle Tennessee,New Mexico State,Sam Houston,Western Kentucky,Delaware,Missouri State,Dallas Baptist'],
+['MAC','Akron,Ball State,Bowling Green,Buffalo,Central Michigan,Eastern Michigan,Kent State,Miami (OH),Ohio,Toledo,Western Michigan,UMass,Sacramento State'],
+['Sun Belt','App State,Coastal Carolina,Georgia Southern,Georgia State,James Madison,Marshall,Old Dominion,Arkansas State,Louisiana,ULM,South Alabama,Southern Miss,Troy,Louisiana Tech'],
+['Atlantic 10','Dayton,VCU,Saint Louis,Davidson,Saint Joseph\'s,George Mason,Richmond,La Salle,Loyola Chicago'],
+['West Coast','Saint Mary\'s,Santa Clara,San Francisco,Pepperdine,Loyola Marymount'],
+['Missouri Valley','Drake,Belmont,Murray State,Northern Iowa,Bradley,Indiana State'],
+['Big West','UC Santa Barbara,UC Irvine,Long Beach State,Cal State Fullerton,Cal Poly'],
+['Ivy League','Harvard,Yale,Princeton,Penn'],
+['Summit','Oral Roberts,North Dakota State,South Dakota State'],
+['CAA','UNC Wilmington,College of Charleston,Campbell'],
+];
+
+const SETS=(()=>{const m={};SCH.forEach(s=>{if(s.st)(m[s.st]=m[s.st]||[]).push(s.n)});
+  return[...CONF.map(([n,l])=>({k:'c:'+n,n,t:'conf',s:l.split(',')})),...Object.keys(m).filter(k=>m[k].length>=2).sort().map(k=>({k:'s:'+k,n:k,t:'state',s:m[k].sort()}))]})();
 P.forEach(p=>{p.ans={};p.tiers.forEach((l,i)=>l&&l.split(',').forEach(n=>{if(!by[n])console.warn('missing',n);p.ans[n]=i}));p.list=Object.keys(p.ans).sort((a,b)=>p.ans[b]-p.ans[a]||a.localeCompare(b))});
 
 // ---------- helpers ----------
@@ -540,7 +609,7 @@ function renderBody(){const b=$('sbody');
     b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{st.pop=cur2().list.indexOf(x.dataset.a);showPop()});return}
   const p=cur(),rv=st.dropped&&pending===st.i,pk=st.dropped&&!rv?st.picks[st.i]:null;
   $('qbox').innerHTML=`<div class="pn">Play ${st.i+1} of 5</div><h2 class="prompt">${esc(p.t)}</h2><p class="scope">${esc(p.s)}</p>`;
-  b.innerHTML=`${pk?`<div class="fact">${mark(pk.tier)}<b>${esc(pk.school)}</b> <span class="v" style="font-size:13px">+${ty(pk.tier)} yds</span><div style="margin-top:4px">${pk.tier==null?(p.m&&p.m[pk.school]?'Doesn’t fit this prompt.':'Doesn’t fit this prompt. Open the answers at the tailgate.'):esc(p.f[pk.school]||'')}</div>${pk.tier==null&&p.m&&p.m[pk.school]?cnote(p.m[pk.school]):''}</div>`:''}${rv?`<div class="fact review"><span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span> <b>${esc(st.picks[st.i].school)}</b><div style="margin-top:4px">Checking the answer sheet.</div></div>`:''}
+  b.innerHTML=`${pk?`<div class="fact">${mark(pk.tier)}<b>${esc(pk.school)}</b> <span class="v" style="font-size:13px">+${ty(pk.tier)} yds</span><div style="margin-top:4px">${pk.tier==null?(p.m&&p.m[pk.school]?'Doesn’t fit this prompt.':'Doesn’t fit this prompt. Open the answers at the tailgate.'):esc(p.f[pk.school]||'')}</div>${pk.tier==null&&p.m&&p.m[pk.school]?cnote(p.m[pk.school]):''}${colLines(pk)}</div>`:''}${rv?`<div class="fact review"><span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span> <b>${esc(st.picks[st.i].school)}</b><div style="margin-top:4px">Checking the answer sheet.</div></div>`:''}
   <div class="field" id="field"><svg id="fsvg" aria-label="Drive chart"></svg></div>`;
   const fs=$('fsvg');const fro=new ResizeObserver(()=>drawField(fs));fro.observe(fs);drawField(fs)}
 function drawField(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const ez=Math.max(34,H*.11),top=ez,bot=H-8,fy=yd=>bot-(bot-top)*yd/100,INKc='#13261b';
@@ -556,7 +625,7 @@ function drawField(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;co
   h+=`<g transform="translate(${Math.min(bx+18,W-22)} ${by_})"><ellipse rx="15" ry="9" fill="#8a4a24" stroke="#4a230d" stroke-width="2"/><path d="M-6 0H6M-3 -3V3M0 -3V3M3 -3V3" stroke="#fff" stroke-width="1.5"/></g>`;
   s.innerHTML=h}
 function renderFoot(){const f=$('sfoot');
-  if(st.screen==='done'){f.innerHTML=`<div class="row2"><button class="btn go" id="copyBtn">Copy result</button><button class="btn" id="homeBtn">Return home</button></div>`;
+  if(st.screen==='done'){f.innerHTML=`<div class="row2"><button class="btn go" id="copyBtn">Share result</button><button class="btn" id="homeBtn">Return home</button></div>`;
     $('copyBtn').onclick=copy;$('homeBtn').onclick=home;return}
   if(st.dropped&&pending===st.i){f.innerHTML=`<button class="btn dark" id="nextBtn" disabled>Under review…</button><div class="keys">Hold for the call</div>`;return}
   if(st.dropped){f.innerHTML=`<button class="btn dark" id="nextBtn">${st.i===4?'Head to the tailgate':'Next play'} ▸</button><div class="keys"><kbd>Enter</kbd> continue</div>`;$('nextBtn').onclick=next;return}
@@ -576,13 +645,17 @@ function bindFind(){const q=$('q'),sg=$('sugg');
 function pickByName(n){select(n);const s=by[n];if(view.w>FULL.w*.6)goTo({x:s.x-160,y:s.y-100,w:320,h:200},450)}
 
 // ---------- flow ----------
-function drop(){if(!st.sel||st.dropped)return;const p=cur(),t=p.ans[st.sel];st.picks[st.i]={school:st.sel,tier:t==null?null:t};st.dropped=true;
+function getCol(){let c=store.get('hm-col',null);if(c)return c;c={};for(let d=1;d<=DAYS;d++){const s=store.get('hm3-d'+d,null);if(s&&s.picks)s.picks.forEach(q=>{if(q&&q.tier!=null&&!c[q.school])c[q.school]=d})}store.set('hm-col',c);return c}
+const setDone=(S,c)=>S.s.every(n=>c[n]);
+function collect(q){if(q.tier==null)return;const c=getCol();if(c[q.school])return;c[q.school]=st.seed;store.set('hm-col',c);q.nc=1;const d=SETS.filter(S=>S.s.includes(q.school)&&setDone(S,c)).map(S=>S.n);if(d.length)q.sets=d}
+const colLines=(q,sh)=>(q.nc?`<div class="colnote">📘 ${sh?'Collected!':'New in your Collection Book'}</div>`:'')+(q.sets?q.sets.map(n=>`<div class="colnote set">🏆 ${sh?esc(n)+' complete!':'Set complete: '+esc(n)}</div>`).join(''):'');
+function drop(){if(!st.sel||st.dropped)return;const p=cur(),t=p.ans[st.sel];st.picks[st.i]={school:st.sel,tier:t==null?null:t};st.dropped=true;collect(st.picks[st.i]);
   if(st.i===4&&st.mode==='daily')record();save();
   const s=by[st.sel],e=statePath(s.st);let v;if(e){const bb=e.getBBox();const w=Math.max(bb.width*1.5,180),h=Math.max(bb.height*1.5,120);v={x:bb.x+bb.width/2-w/2,y:bb.y+bb.height/2-h/2+h*.08,w,h}}else v={x:s.x-120,y:s.y-80,w:240,h:160};
   pending=reduce?-1:st.i;goTo(v);showStamp(pending>=0);renderAll();if(pending>=0)setTimeout(reveal,1150)}
 function reveal(){pending=-1;showStamp(false,true);renderAll()}
 function showStamp(review,fresh){const q=st.picks[st.i],el=$('stamp'),g=ty(q.tier);
-  el.innerHTML=`<div class="sh"><span>Play ${st.i+1} of 5</span><span>${st.mode==='daily'?'Drive #'+st.seed:'Practice'}</span></div><b>${esc(q.school)}</b><div class="res2">${review?'<span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span><span class="gain" style="color:#7d8a82">+ ? yds</span>':mark(q.tier,fresh?'slam':'')+`<span class="gain">${q.tier==null?'no gain':'+<span id="gainN">'+(fresh?0:g)+'</span> yds'}</span>`}</div>${!review&&q.tier===4?'<span class="hmnote">Hail Mary!</span>':''}`;
+  el.innerHTML=`<div class="sh"><span>Play ${st.i+1} of 5</span><span>${st.mode==='daily'?'Drive #'+st.seed:'Practice'}</span></div><b>${esc(q.school)}</b><div class="res2">${review?'<span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span><span class="gain" style="color:#7d8a82">+ ? yds</span>':mark(q.tier,fresh?'slam':'')+`<span class="gain">${q.tier==null?'no gain':'+<span id="gainN">'+(fresh?0:g)+'</span> yds'}</span>`}</div>${!review?colLines(q,1):''}${!review&&q.tier===4?'<span class="hmnote">Hail Mary!</span>':''}`;
   el.hidden=false;el.classList.remove('rise','thud','shake');void el.offsetWidth;
   if(review)el.classList.add('rise');else if(fresh)el.classList.add(q.tier===4?'shake':'thud');
   if(fresh&&g){const t0=performance.now(),n=$('gainN');const step=t=>{const k=Math.min(1,(t-t0)/450);n.textContent=Math.round(g*k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
@@ -590,8 +663,10 @@ function next(){if(pending>=0)return;$('stamp').hidden=true;if(st.i===4){st.i=5;
   st.i++;st.dropped=false;st.sel=null;save();goTo(FULL);renderAll()}
 function record(){const h=hist();if(h[st.seed])return;h[st.seed]={y:yards(),live:st.seed===today()};store.set('hm3-hist',h)}
 function renderAll(){renderHead();renderBody();renderFoot();highlight();draw();$('pop').hidden=st.pop<0||st.screen!=='done'}
-function shareText(){const y=yards();return `Hail Mary ${st.mode==='daily'?'#'+st.seed:'practice'} · ${y} yds${y>=100?' · Touchdown':''}\n${st.picks.map(p=>p.tier==null?'⬛':TIERS[p.tier][3]).join('')}`}
-async function copy(){const t=shareText();try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied to clipboard.'}catch(e){$('copied').textContent=t}}
+const SITE='https://johnnytex323.github.io/hail-mary/';
+function shareText(){const y=yards(),n=streak(),live=st.seed===today();return `🏈 Hail Mary #${st.seed} · ${y} yds${y>=100?' · TOUCHDOWN':''}\n${st.picks.map(p=>p.tier==null?'❌':TIERS[p.tier][3]).join('')}\n${zoneOf(y)}${live&&n>1?` · 🔥 ${n}-day streak`:''}\n${SITE}`}
+async function copy(){const t=shareText();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied! Paste it in your group chat.'}catch(e){$('copied').textContent=t}}
 function showTitle(on){$('title').hidden=!on;document.querySelector('.app').classList.toggle('intro',on);requestAnimationFrame(()=>{view=fit(FULL);draw()})}
 function begin(s){st=s;pending=-1;showTitle(false);$('arch').open&&$('arch').close();$('stamp').hidden=true;$('pop').hidden=true;view=fit(FULL);renderAll();if(st.dropped&&st.screen==='play')showStamp()}
 function home(){showTitle(true);$('stamp').hidden=true;$('pop').hidden=true;st=loadDaily()||fresh('practice',today()*7919+13);st.open=-1;goTo(FULL,300);renderTitle();renderAll()}
@@ -619,20 +694,34 @@ function statDiagram(){const h=hist(),days=Object.keys(h).map(Number).sort((a,b)
 (()=>{let n=0,t;document.addEventListener('click',e=>{if(!e.target.closest('.label'))return;n++;clearTimeout(t);t=setTimeout(()=>n=0,700);if(n<3)return;n=0;const d=today();try{localStorage.removeItem('hm3-d'+d)}catch(e){}const h=hist();delete h[d];store.set('hm3-hist',h);home()})})();
 function renderTitle(){const td=today(),d=loadDaily(),b=$('playBtn'),k=Math.min(Math.max(td,0),DAYS),dt=new Date();
   $('tDate').textContent=dt.toLocaleDateString('en-GB',{day:'numeric',month:'long'});$('tDrive').textContent=d?`Drive #${td}`:'Game day';
-  runDiagram();statDiagram();
+  runDiagram();statDiagram();colDiagram();
   const n=streak();$('streak').textContent=n?`Streak: ${n} day${n>1?'s':''} straight`:'Start a streak today';
   const st2=stats();$('archSub').textContent=st2.played?`${st2.played} drive${st2.played>1?'s':''} on film · best ${st2.best} yds. Replay past drives.`:(k>1?`${k} drives so far. Replay any of them.`:'Replay past drives and check your numbers.');
   if(!d){b.disabled=true;$('runTag').textContent='Off day';$('playLab').textContent='No drive today';$('runSub').textContent='Check back tomorrow for the next drive.';return}
   b.disabled=false;$('runTag').textContent=`Drive #${td}`;
   $('playLab').textContent=d.screen==='done'?'Review Today’s Drive':d.picks.length?'Resume the Daily Drive':'Run the Daily Drive';
   $('runSub').textContent=d.screen==='done'?`Final: ${d.picks.reduce((a,p)=>a+ty(p.tier),0)} yards. Next drive tomorrow.`:d.picks.length?`Prompt ${d.i+1} of 5 is waiting.`:'Five prompts. Pin a school. Rarer answers gain more yards.'}
+function colDiagram(){const c=getCol(),n=Object.keys(c).length,sets=SETS.filter(S=>setDone(S,c)).length;let g='';
+  SCH.slice().sort((a,b)=>a.x-b.x).forEach((s,i)=>{const cx=14+(i%20)*13.2,cy=12+Math.floor(i/20)*12.8;g+=c[s.n]?`<circle cx="${cx}" cy="${cy}" r="5" fill="${RED}"/>`:`<circle cx="${cx}" cy="${cy}" r="4" fill="#fff" stroke="#9fb3a6" stroke-width="1.6"/>`});
+  g+=`<text x="348" y="74" text-anchor="end" font-size="34" fill="${INK}" transform="rotate(-4 345 76)">${n}</text><text x="345" y="100" text-anchor="end" font-size="15" fill="#5b6b60">of ${SCH.length}</text>`;
+  $('colSvg').innerHTML=g;$('colTag').textContent=`${n} / ${SCH.length}`;
+  $('colSub').textContent=n?`${sets} set${sets===1?'':'s'} complete. Finish a conference or state to earn its pennant.`:'Pin a school for a correct answer to collect it.'}
+let colTab='conf';
+function renderCol(){const c=getCol(),n=Object.keys(c).length,done=SETS.filter(S=>setDone(S,c));
+  $('colSum').textContent=`${n} of ${SCH.length} schools collected · ${done.length} of ${SETS.length} sets complete. Pin a school for a correct answer to collect it. Conferences are 2026–27 membership; FBS schools count in their football conference.`;
+  document.querySelectorAll('.ctabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===colTab));
+  if(colTab==='shelf'){const pens=t=>SETS.filter(S=>S.t===t).sort((a,b)=>setDone(b,c)-setDone(a,c)).map(S=>{const g=setDone(S,c);return `<div class="pen ${g?'got':''} ${S.t==='state'?'st':''}">${g?'🏆 ':''}${esc(S.n)}</div>`}).join('');$('colList').innerHTML=`<h3>Conferences</h3><div class="shelf">${pens('conf')}</div><h3>States</h3><div class="shelf">${pens('state')}</div><p class="note">Complete a set to fly its pennant.</p>`;return}
+  const L=SETS.filter(S=>S.t===colTab).map(S=>({S,k:S.s.filter(x=>c[x]).length})).sort((a,b)=>(b.k/b.S.s.length)-(a.k/a.S.s.length)||a.S.n.localeCompare(b.S.n));
+  $('colList').innerHTML=L.map(({S,k})=>{const g=k===S.s.length;return `<details class="cset ${g?'done':''}"><summary><span class="nm">${g?'🏆 ':''}${esc(S.n)}</span><span class="ct">${k} / ${S.s.length}</span><span class="cbar"><i style="width:${k/S.s.length*100}%"></i></span></summary><div class="chips">${S.s.map(x=>`<span class="${c[x]?'':'no'}">${esc(x)}</span>`).join('')}</div></details>`}).join('')}
+function openCol(){renderCol();$('col').showModal()}
+document.querySelectorAll('.ctabs button').forEach(b=>b.onclick=()=>{colTab=b.dataset.tab;renderCol()});
 function openArchive(){const td=Math.min(today(),DAYS),h=hist();let rows='';
   for(let d=td;d>=1;d--){const s=store.get('hm3-d'+d,null),done=h[d],started=s&&s.picks&&s.picks.length;const dt=dayDate(d);
     rows+=`<div class="arow"><span class="cal"><small>${dt.toLocaleDateString('en-US',{month:'short'})}</small><b>${dt.getDate()}</b></span><span><b class="v" style="font-size:15px">Drive #${d}</b><br><span class="note">${done?done.y+' yds'+(done.y>=100?' · Touchdown':''):started?'In progress':'Not played'}</span></span><button data-day="${d}">${done?'Review':started?'Resume':'Play'}</button></div>`}
   $('archList').innerHTML=rows||'<p class="note">The first drive opens on 4 December.</p>';
   $('archList').querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>begin(loadDay(+x.dataset.day)));$('arch').showModal()}
 $('playBtn').onclick=()=>{const d=loadDaily();if(d)begin(d)};
-$('archBtn').onclick=openArchive;
+$('archBtn').onclick=openArchive;$('colBtn').onclick=openCol;
 $('howBtn').onclick=()=>$('how').showModal();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('tierKey').innerHTML=TIERS.map((t,i)=>`<div>${mark(i)}<span class="v" style="font-size:13px">+${t[1]} yds</span></div>`).join('')+`<div>${mark(null)}<span class="v" style="font-size:13px">0</span></div>`;

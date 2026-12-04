@@ -17,5 +17,7 @@ const xy={};for(const[n,a,o]of S){const p=proj([+o,+a]);if(!p)throw n;xy[n]=[r(p
   const LL=tc.feature(topoLL,topoLL.objects.states).features;let st=LL.find(f=>d3.geoContains(f,[+o,+a]));for(let d=.02;!st&&d<.5;d+=.02)for(const[dx,dy]of[[d,0],[-d,0],[0,d],[0,-d]])if(!st)st=LL.find(f=>d3.geoContains(f,[+o+dx,+a+dy]));xy[n].push(st?st.properties.name:'');}
 const geo=`const GEO=${JSON.stringify({b:b.map(r),states,nation,xy})};`;
 const prompts=fs.readFileSync(path.join(__dirname,'prompts.js'),'utf8');
-fs.writeFileSync(path.join(__dirname,'..','index.html'),src.replace('/*GEO*/',()=>geo).replace('/*PROMPTS*/',()=>prompts));
+const sets=fs.readFileSync(path.join(__dirname,'sets.js'),'utf8');
+{const CONF=eval(sets+';CONF');const seen={};for(const[c,l]of CONF)for(const n of l.split(',')){if(!xy[n])throw new Error('sets.js: unknown school '+n+' in '+c);if(seen[n])throw new Error('sets.js: '+n+' in '+seen[n]+' and '+c);seen[n]=c}}
+fs.writeFileSync(path.join(__dirname,'..','index.html'),src.replace('/*GEO*/',()=>geo).replace('/*PROMPTS*/',()=>prompts).replace('/*SETS*/',()=>sets));
 console.log('states',states.length,'bytes',geo.length,'bounds',b.map(r));
