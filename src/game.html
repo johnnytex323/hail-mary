@@ -496,13 +496,15 @@ function renderAll(){renderHead();renderBody();renderFoot();highlight();draw();$
 const SITE='https://hailmarydaily.com/';
 // ---------- How you compare (anonymous; hidden until CMP is filled in) ----------
 const CMP={url:'https://hsfytzxelxwdytxkkgqa.supabase.co',key:'sb_publishable_wc8CHUjFfLiZtr8QJzxiYA_fkAtDXo2'};
+const TEST=(()=>{try{if(/[?&]test\b/.test(location.search))sessionStorage.setItem('hm-test','1');return sessionStorage.getItem('hm-test')==='1'}catch(e){return /[?&]test\b/.test(location.search)}})();
+if(TEST)(f=>document.readyState==='loading'?addEventListener('DOMContentLoaded',f):f())(()=>{const t=document.createElement('div');t.textContent='TEST · not saved';t.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:9999;background:#c8361a;color:#fff;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;padding:5px 9px;border-radius:3px;pointer-events:none';document.body.appendChild(t)});
 const CMPC={};let cmpBusy=0;
 function cmpOn(){return CMP.url&&CMP.key&&st.mode==='daily'&&st.screen==='done'}
 function cmpId(){let id=store.get('hm-id',null);if(!id){id=crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map((x,i)=>(i==6?(x&15|64):i==8?(x&63|128):x).toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');store.set('hm-id',id)}return id}
 function cmpFetch(path,body){return fetch(CMP.url.replace(/\/$/,'')+path,{method:'POST',headers:{apikey:CMP.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)})}
 async function cmpLoad(){if(!cmpOn()||CMPC[st.seed]||cmpBusy)return;const d=st.seed;cmpBusy=1;
   try{const sent=store.get('hm-sent',{}),h=hist()[d];
-    if(h&&h.live&&!sent[d]){const r=await cmpFetch('/rest/v1/drives',{day:d,player:cmpId(),yards:h.y,picks:st.picks.map(p=>p.school)});if(r.ok||r.status===409){sent[d]=1;store.set('hm-sent',sent)}}
+    if(h&&h.live&&!sent[d]&&!TEST){const r=await cmpFetch('/rest/v1/drives',{day:d,player:cmpId(),yards:h.y,picks:st.picks.map(p=>p.school)});if(r.ok||r.status===409){sent[d]=1;store.set('hm-sent',sent)}}
     const r=await cmpFetch('/rest/v1/rpc/day_stats',{d});if(r.ok){CMPC[d]=await r.json();if(st.seed===d&&st.screen==='done')renderBody()}}
   catch(e){}finally{cmpBusy=0}}
 function cmpBox(){const c=CMPC[st.seed];if(!cmpOn()||!c)return'';const y=yards(),Y=c.yards||{};
