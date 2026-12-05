@@ -133,6 +133,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .pn{font:12px Graduate,serif;color:var(--pylon)}
 .prompt{font:700 clamp(22px,2.2vw,27px)/1.15 'Zilla Slab',Georgia,serif;margin:2px 0 4px;text-wrap:balance}
 .scope{font:italic 500 16px/1.35 'Zilla Slab',Georgia,serif;color:var(--dim);margin:0}
+.egg{margin-top:8px;padding:6px 10px;border:2px dashed var(--ink);font:16px 'Permanent Marker',cursive;color:var(--ink);transform:rotate(-.6deg)}
 .cnote{margin-top:8px;padding:7px 10px 8px;background:#fff6c7;border-left:4px solid #f2c230;font:italic 500 15px/1.35 'Zilla Slab',Georgia,serif;color:var(--ink);transform:rotate(.4deg)}.cnote span{display:block;font:15px 'Permanent Marker',cursive;font-style:normal;color:#c8361a;margin-bottom:1px}
 .ctabs{display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap}.ctabs button{min-height:40px;border:2px solid var(--ink);background:#fff;border-radius:4px;padding:4px 12px;font:14px Graduate,serif;box-shadow:0 2px 0 var(--ink)}.ctabs button.on{background:var(--ink);color:var(--paper)}
 .cset{border-top:1px solid var(--line);padding:4px 0}.cset summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;cursor:pointer;list-style:none}.cset summary::-webkit-details-marker{display:none}
@@ -439,7 +440,7 @@ function renderBody(){const b=$('sbody');
     b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{st.pop=cur2().list.indexOf(x.dataset.a);showPop()});return}
   const p=cur(),rv=st.dropped&&pending===st.i,pk=st.dropped&&!rv?st.picks[st.i]:null;
   $('qbox').innerHTML=`<div class="pn">Play ${st.i+1} of 5</div><h2 class="prompt">${esc(p.t)}</h2><p class="scope">${esc(p.s)}</p>`;
-  b.innerHTML=`${pk?`<div class="fact">${mark(pk.tier)}<b>${esc(pk.school)}</b> <span class="v" style="font-size:13px">+${ty(pk.tier)} yds</span><div style="margin-top:4px">${pk.tier==null?(p.m&&p.m[pk.school]?'Doesn’t fit this prompt.':'Doesn’t fit this prompt. Open the answers at the tailgate.'):esc(p.f[pk.school]||'')}</div>${pk.tier==null&&p.m&&p.m[pk.school]?cnote(p.m[pk.school]):''}${colLines(pk)}</div>`:''}${rv?`<div class="fact review"><span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span> <b>${esc(st.picks[st.i].school)}</b><div style="margin-top:4px">Checking the answer sheet.</div></div>`:''}
+  b.innerHTML=`${pk?`<div class="fact">${mark(pk.tier)}<b>${esc(pk.school)}</b> <span class="v" style="font-size:13px">+${ty(pk.tier)} yds</span><div style="margin-top:4px">${pk.tier==null?(p.m&&p.m[pk.school]?'Doesn’t fit this prompt.':'Doesn’t fit this prompt. Open the answers at the tailgate.'):esc(p.f[pk.school]||'')}</div>${pk.tier==null&&p.m&&p.m[pk.school]?cnote(p.m[pk.school]):''}${colLines(pk)}${egg(pk.school)}</div>`:''}${rv?`<div class="fact review"><span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span> <b>${esc(st.picks[st.i].school)}</b><div style="margin-top:4px">Checking the answer sheet.</div></div>`:''}
   <div class="field" id="field"><svg id="fsvg" aria-label="Drive chart"></svg></div>`;
   const fs=$('fsvg');const fro=new ResizeObserver(()=>drawField(fs));fro.observe(fs);drawField(fs)}
 function drawField(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const ez=Math.max(34,H*.11),top=ez,bot=H-8,fy=yd=>bot-(bot-top)*yd/100,INKc='#13261b';
@@ -483,6 +484,8 @@ function drop(){if(!st.sel||st.dropped)return;const p=cur(),t=p.ans[st.sel];st.p
   if(st.i===4&&st.mode==='daily')record();save();
   const s=by[st.sel],e=statePath(s.st);let v;if(e){const bb=e.getBBox();const w=Math.max(bb.width*1.5,180),h=Math.max(bb.height*1.5,120);v={x:bb.x+bb.width/2-w/2,y:bb.y+bb.height/2-h/2+h*.08,w,h}}else v={x:s.x-120,y:s.y-80,w:240,h:160};
   pending=reduce?-1:st.i;goTo(v);showStamp(pending>=0);renderAll();if(pending>=0)setTimeout(reveal,1150)}
+const EGG={SMU:'The dev’s alma mater. Pony Up! 🐎',Nebraska:'Go Corn! 🌽',Tennessee:'Good ole Rocky Top 🍊'};
+function egg(n){return EGG[n]?`<div class="egg">${EGG[n]}</div>`:''}
 function reveal(){pending=-1;showStamp(false,true);renderAll()}
 function showStamp(review,fresh){const q=st.picks[st.i],el=$('stamp'),g=ty(q.tier);
   el.innerHTML=`<div class="sh"><span>Play ${st.i+1} of 5</span><span>${st.mode==='daily'?'Drive #'+st.seed:'Practice'}</span></div><b>${esc(q.school)}</b><div class="res2">${review?'<span class="mark rev">Under review<i>.</i><i>.</i><i>.</i></span><span class="gain" style="color:#7d8a82">+ ? yds</span>':mark(q.tier,fresh?'slam':'')+`<span class="gain">${q.tier==null?'no gain':'+<span id="gainN">'+(fresh?0:g)+'</span> yds'}</span>`}</div>${!review?colLines(q,1):''}${!review&&q.tier===4?'<span class="hmnote">Hail Mary!</span>':''}`;
